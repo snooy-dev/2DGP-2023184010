@@ -6,6 +6,7 @@ from grass import Grass
 from ball import Ball
 from zombie import Zombie
 import random
+from ball import Ball
 
 boy = None
 
@@ -33,6 +34,10 @@ def init():
     grass = Grass()
     game_world.add_oject(grass, 0)
 
+    global balls
+    balls = [Ball(random.randint(100, 1700), 60, 0) for i in range(30)]
+    game_world.add_objects(balls, 1)
+
 
 def pause():
     boy.pause()
@@ -50,6 +55,9 @@ def finish():
 
 def update():
     game_world.update()
+    for ball in balls:
+        if game_world.collide(boy, ball):
+            print('COLLISION boy : ball')
 
 def render():
     clear_canvas()
