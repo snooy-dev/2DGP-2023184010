@@ -44,6 +44,9 @@ def init():
 
     game_world.add_collision_pair('grass:ball', grass, None)
 
+    zombies = [Zombie() for _ in range(4)]
+    game_world.add_objects(zombies, 1)
+
 
 def pause():
     boy.pause()

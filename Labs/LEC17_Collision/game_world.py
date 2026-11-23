@@ -50,7 +50,7 @@ def add_collision_pair(group, a, b):
         collision_pairs[group][1].append(b)
 
 def handle_collision():
-    for group, pairs in collision_pairs.items:
+    for group, pairs in collision_pairs.items():
         for a in pairs[0]:
             for b in pairs[1]:
                 if collide(a, b):
@@ -58,7 +58,7 @@ def handle_collision():
                     b.handle_collision(group, a)
 
 def remove_collision_object(o):
-    for pairs in collision_pairs.values:
+    for pairs in collision_pairs.values():
         if o in pairs[0]:
             pairs[0].remove(o)
         if o in pairs[1]:
