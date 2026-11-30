@@ -5,6 +5,7 @@ import common
 from ground import Ground
 from boy import Boy
 from ball import Ball
+from blackboard_display import BlackboardDisplay
 from zombie import Zombie
 
 
@@ -34,6 +35,7 @@ def init():
 
     zombie = Zombie(300, 300)
     game_world.add_oject(zombie)
+    game_world.add_oject(BlackboardDisplay(zombie.blackboard.namespace), 2)
 
     game_world.add_collision_pair('boy:ball', common.boy, None)
     game_world.add_collision_pair('zombie:ball', zombie, None)
