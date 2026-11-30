@@ -1,4 +1,4 @@
-import json
+import tomllib
 from pathlib import Path
 
 from pico2d import *
@@ -45,8 +45,8 @@ def create_new_world():
     game_world.add_object(common.boy)
     game_world.add_collision_pair('boy:ball', common.boy, None)
 
-    with Path(__file__).with_name('zombie_data.json').open(encoding='utf-8') as data_file:
-        zombie_data = json.load(data_file)
+    with Path(__file__).with_name('zombie_data.toml').open('rb') as data_file:
+        zombie_data = tomllib.load(data_file)['zombies']
 
     for entry in zombie_data:
         game_world.add_object(Zombie(**entry), 1)

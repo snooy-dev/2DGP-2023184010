@@ -1,0 +1,41 @@
+[[zombies]]
+name = "Nayeon"
+x = 300
+y = 500
+size = 1.0
+loc_no = 0
+
+[[zombies]]
+name = "Momo"
+x = 500
+y = 700
+size = 1.1
+loc_no = 4
+
+[[zombies]]
+name = "Sana"
+x = 700
+y = 300
+size = 1.3
+loc_no = 1
+
+[[zombies]]
+name = "Mina"
+x = 900
+y = 600
+size = 0.9
+loc_no = 2
+
+[[zombies]]
+name = "Zwi"
+x = 1100
+y = 800
+size = 1.4
+loc_no = 5
+
+[[zombies]]
+name = "Amy"
+x = 100
+y = 400
+size = 2.0
+loc_no = 3
