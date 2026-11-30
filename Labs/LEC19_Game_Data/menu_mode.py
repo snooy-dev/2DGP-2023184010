@@ -1,4 +1,5 @@
-import os
+import json
+from pathlib import Path
 
 from pico2d import *
 import game_framework
@@ -44,7 +45,11 @@ def create_new_world():
     game_world.add_object(common.boy)
     game_world.add_collision_pair('boy:ball', common.boy, None)
 
+    with Path(__file__).with_name('zombie_data.json').open(encoding='utf-8') as data_file:
+        zombie_data = json.load(data_file)
 
+    for entry in zombie_data:
+        game_world.add_object(Zombie(**entry), 1)
 
     for ball in balls:
         game_world.add_collision_pair('boy:ball', None, ball)
